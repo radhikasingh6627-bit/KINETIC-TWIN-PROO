@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -115,7 +116,6 @@ const HOW_IT_WORKS = [
   },
 ];
 
-// Clearly identified SAMPLE / DEMO content — zero invented real customers
 const SAMPLE_REVIEWS = [
   {
     label: 'Sample UI Testimonial',
@@ -163,6 +163,14 @@ const FAQS = [
   },
 ];
 
+const LIGHT_SECTION = 'bg-[#F0FDF4] text-[#06100D]';
+const LIGHT_HEADING = 'text-[#06100D]';
+const LIGHT_BODY = 'text-[#456456]';
+const LIGHT_BADGE =
+  'inline-flex items-center rounded-full border border-emerald-800/15 bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800';
+const LIGHT_CARD =
+  'rounded-2xl border border-emerald-900/10 bg-white p-6 shadow-cardLight transition-all duration-200 hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-glow';
+
 export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState(0);
 
@@ -171,15 +179,20 @@ export default function LandingPage() {
       <Navbar />
       <Hero />
 
-      {/* 1. Why KinetiQ Pro? (LIGHT SECTION for balanced contrast) */}
-      <section id="product" className="bg-kinetic-surface py-20 sm:py-24 text-kinetic-ink">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* 1. Why KinetiQ Pro - LIGHT */}
+      <section
+        id="product"
+        className={`relative overflow-hidden py-20 sm:py-24 ${LIGHT_SECTION}`}
+      >
+        <div className="pointer-events-none absolute inset-0 bg-light-grid bg-[size:48px_48px] opacity-60" />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <span className="light-badge">Why KinetiQ Pro?</span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <span className={LIGHT_BADGE}>Why KinetiQ Pro?</span>
+            <h2 className={`mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl ${LIGHT_HEADING}`}>
               Precision movement intelligence without clinic-grade complexity.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-kinetic-inkMuted">
+            <p className={`mt-4 text-base leading-relaxed ${LIGHT_BODY}`}>
               Built for focused solo training, KinetiQ Pro combines browser-native computer
               vision with structured backend workout analytics.
             </p>
@@ -187,30 +200,25 @@ export default function LandingPage() {
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_POINTS.map(({ icon: Icon, title, description }) => (
-              <div
-                key={title}
-                className="rounded-2xl border border-kinetic-borderLight bg-white p-6 shadow-cardLight transition-all duration-200 hover:-translate-y-1 hover:border-teal-600/25"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-kinetic-bg text-kinetic-accent">
+              <div key={title} className={LIGHT_CARD}>
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-600/20 bg-emerald-100 text-emerald-700">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-5 text-base font-bold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-kinetic-inkMuted">{description}</p>
+                <h3 className={`mt-5 text-base font-bold ${LIGHT_HEADING}`}>{title}</h3>
+                <p className={`mt-2 text-sm leading-relaxed ${LIGHT_BODY}`}>{description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 2. Smart AI Features (DARK SECTION) */}
+      {/* 2. Smart AI Features - DARK */}
       <section id="features" className="bg-kinetic-bg py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <span className="surface-badge">
-                Smart AI Features
-              </span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <span className="surface-badge">Smart AI Features</span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-kinetic-text sm:text-4xl">
                 Every core system engineered for real-time coaching.
               </h2>
             </div>
@@ -224,9 +232,9 @@ export default function LandingPage() {
             {SMART_FEATURES.map(({ icon: Icon, title, description }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-kinetic-border bg-kinetic-card/75 p-6 shadow-soft transition-all duration-200 hover:bg-kinetic-cardHover hover:-translate-y-0.5"
+                className="rounded-2xl border border-kinetic-border bg-kinetic-card/75 p-6 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-kinetic-accent/50 hover:bg-kinetic-cardHover"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-kinetic-accent/15 text-kinetic-accent border border-kinetic-accent/25">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-kinetic-accent/25 bg-kinetic-accent/15 text-kinetic-accentLight">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-5 text-base font-bold text-kinetic-text">{title}</h3>
@@ -237,12 +245,17 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 3. How It Works (LIGHT SECTION) */}
-      <section id="how-it-works" className="bg-white py-20 sm:py-24 text-kinetic-ink">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="light-badge">How It Works</span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+      {/* 3. How It Works - LIGHT */}
+      <section
+        id="how-it-works"
+        className={`relative overflow-hidden py-20 sm:py-24 ${LIGHT_SECTION}`}
+      >
+        <div className="pointer-events-none absolute inset-0 bg-light-grid bg-[size:48px_48px] opacity-50" />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className={LIGHT_BADGE}>How It Works</span>
+            <h2 className={`mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl ${LIGHT_HEADING}`}>
               From webcam frame to structured session report.
             </h2>
           </div>
@@ -251,11 +264,13 @@ export default function LandingPage() {
             {HOW_IT_WORKS.map((item) => (
               <div
                 key={item.step}
-                className="relative rounded-2xl border border-kinetic-borderLight bg-kinetic-surface p-6"
+                className="rounded-2xl border border-emerald-900/10 bg-white p-6 shadow-cardLight transition-all duration-200 hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-glow"
               >
-                <span className="font-mono text-2xl font-bold text-teal-700/80">{item.step}</span>
-                <h3 className="mt-4 text-base font-bold">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-kinetic-inkMuted">
+                <span className="font-mono text-2xl font-bold text-emerald-700">
+                  {item.step}
+                </span>
+                <h3 className={`mt-4 text-base font-bold ${LIGHT_HEADING}`}>{item.title}</h3>
+                <p className={`mt-2 text-sm leading-relaxed ${LIGHT_BODY}`}>
                   {item.description}
                 </p>
               </div>
@@ -264,12 +279,12 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 4. Supported Exercises (DARK SECTION) */}
-      <section className="bg-kinetic-secondary py-20 sm:py-24 border-y border-kinetic-border">
+      {/* 4. Supported Exercises - DARK */}
+      <section className="border-y border-kinetic-border bg-kinetic-bg py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <span className="surface-badge">Supported Exercises</span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-kinetic-text sm:text-4xl">
               Track your core strength movements.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-kinetic-muted">
@@ -281,22 +296,22 @@ export default function LandingPage() {
             {EXERCISES.map((ex) => (
               <div
                 key={ex.id}
-                className={`flex flex-col justify-between rounded-2xl border p-5 ${
+                className={`flex flex-col justify-between rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-1 ${
                   ex.backendSupported
-                    ? 'border-kinetic-border bg-kinetic-card/85'
-                    : 'border-amber-400/35 bg-amber-500/5 border-dashed'
+                    ? 'border-kinetic-border bg-kinetic-card hover:border-kinetic-accent/50'
+                    : 'border-amber-400/35 border-dashed bg-amber-500/5'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-medium text-kinetic-muted">{ex.primaryJoint}</span>
                     {ex.backendSupported ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 border border-emerald-400/30">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
                         <CheckCircle2 className="h-3 w-3" />
                         Ready
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-amber-300 border border-amber-400/30">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-amber-300">
                         <AlertTriangle className="h-3 w-3" />
                         Coming Soon
                       </span>
@@ -306,7 +321,7 @@ export default function LandingPage() {
                   <p className="mt-2 text-xs leading-relaxed text-kinetic-muted">{ex.description}</p>
                 </div>
 
-                <div className="mt-5 border-t border-white/10 pt-3 flex items-center justify-between text-[11px] font-medium text-kinetic-accentLight">
+                <div className="mt-5 flex items-center justify-between border-t border-kinetic-border pt-3 text-[11px] font-medium text-kinetic-accentLight">
                   <span>{ex.category}</span>
                 </div>
               </div>
@@ -315,21 +330,21 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 5. Live Workout Tracking Preview (LIGHT SECTION) */}
-      <section className="bg-kinetic-surface py-20 sm:py-24 text-kinetic-ink">
+      {/* 5. Live Workout Tracking Preview - LIGHT */}
+      <section className={`py-20 sm:py-24 ${LIGHT_SECTION}`}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span className="light-badge">Interface Preview</span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <span className={LIGHT_BADGE}>Interface Preview</span>
+              <h2 className={`mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl ${LIGHT_HEADING}`}>
                 Live Workout Tracking Studio
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-kinetic-inkMuted">
+              <p className={`mt-4 text-sm leading-relaxed ${LIGHT_BODY}`}>
                 Start your camera, pick a confirmed exercise, and watch live skeleton landmarks,
                 joint-angle callouts, phase transitions, estimated velocity, and posture alerts
                 side-by-side without cluttered menus.
               </p>
-              <ul className="mt-6 space-y-2.5 text-sm text-kinetic-ink">
+              <ul className={`mt-6 space-y-2.5 text-sm ${LIGHT_HEADING}`}>
                 {[
                   'Mirror-corrected HTML5 canvas skeleton overlay',
                   'Real Math.atan2 joint-angle & back-tilt tracking',
@@ -337,33 +352,33 @@ export default function LandingPage() {
                   'Save completed sessions directly to your workout history',
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-teal-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                     <span>{line}</span>
                   </li>
                 ))}
               </ul>
               <Link
                 to="/app/workout"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-kinetic-bg px-6 py-3 text-sm font-semibold text-kinetic-text transition-all hover:bg-kinetic-secondary"
+                className="mt-8 inline-flex items-center gap-2 rounded-full border border-emerald-800/20 bg-[#06100D] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#0F211B]"
               >
                 Open Live Workout
-                <ArrowRight className="h-4 w-4 text-kinetic-accent" />
+                <ArrowRight className="h-4 w-4 text-emerald-300" />
               </Link>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-kinetic-borderLight bg-kinetic-bg p-5 sm:p-6 shadow-cardLight text-kinetic-text">
+              <div className="rounded-3xl border border-kinetic-border bg-kinetic-bg p-5 text-kinetic-text shadow-glass sm:p-6">
                 <div className="flex items-center justify-between border-b border-kinetic-border pb-3">
                   <span className="font-mono text-xs text-kinetic-accentLight">
-                    /app/workout · Layout Preview
+                    /app/workout Layout Preview
                   </span>
-                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-medium text-kinetic-muted">
+                  <span className="rounded-full border border-kinetic-border bg-kinetic-card px-2.5 py-0.5 text-[10px] font-medium text-kinetic-muted">
                     No live data shown here
                   </span>
                 </div>
                 <div className="mt-4 grid gap-4 sm:grid-cols-12">
-                  <div className="sm:col-span-8 flex aspect-[16/10] flex-col items-center justify-center rounded-2xl border border-dashed border-kinetic-accent/30 bg-[#0B2026] p-4 text-center">
-                    <Camera className="h-8 w-8 text-kinetic-accent/70" />
+                  <div className="flex aspect-[16/10] flex-col items-center justify-center rounded-2xl border border-dashed border-kinetic-accent/30 bg-[#0A1913] p-4 text-center sm:col-span-8">
+                    <Camera className="h-8 w-8 text-kinetic-accentLight/80" />
                     <p className="mt-2 text-xs font-semibold text-kinetic-text">
                       Webcam + 33-Landmark Canvas Area
                     </p>
@@ -371,18 +386,14 @@ export default function LandingPage() {
                       Activates only when you grant camera permission
                     </p>
                   </div>
-                  <div className="sm:col-span-4 grid grid-cols-2 sm:grid-cols-1 gap-2.5">
+                  <div className="grid grid-cols-2 gap-2.5 sm:col-span-4 sm:grid-cols-1">
                     {['Reps', 'Phase', 'Primary Angle', 'Velocity'].map((m) => (
                       <div
                         key={m}
                         className="rounded-xl border border-kinetic-border bg-kinetic-card/75 px-3 py-2.5"
                       >
-                        <p className="text-[10px] uppercase tracking-wider text-kinetic-muted">
-                          {m}
-                        </p>
-                        <p className="mt-1 font-mono text-sm font-semibold text-kinetic-accentLight">
-                          —
-                        </p>
+                        <p className="text-[10px] uppercase tracking-wider text-kinetic-muted">{m}</p>
+                        <p className="mt-1 font-mono text-sm font-semibold text-kinetic-accentLight">—</p>
                       </div>
                     ))}
                   </div>
@@ -393,7 +404,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 6. Performance Analytics Preview (DARK SECTION) */}
+      {/* 6. Performance Analytics Preview - DARK */}
       <section className="bg-kinetic-bg py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -411,7 +422,7 @@ export default function LandingPage() {
                   </span>
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {[
                     { k: 'Avg Velocity', v: 'Backend Calc' },
                     { k: 'Velocity Drop', v: 'Backend Calc' },
@@ -420,22 +431,18 @@ export default function LandingPage() {
                   ].map((item) => (
                     <div
                       key={item.k}
-                      className="rounded-xl border border-white/10 bg-[#102D35]/70 p-3"
+                      className="rounded-xl border border-kinetic-border bg-[#0A1913] p-3"
                     >
-                      <p className="text-[10px] uppercase tracking-wider text-kinetic-muted">
-                        {item.k}
-                      </p>
-                      <p className="mt-1.5 font-mono text-xs font-semibold text-kinetic-accentLight">
-                        {item.v}
-                      </p>
+                      <p className="text-[10px] uppercase tracking-wider text-kinetic-muted">{item.k}</p>
+                      <p className="mt-1.5 font-mono text-xs font-semibold text-kinetic-accentLight">{item.v}</p>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-5 rounded-2xl border border-white/10 bg-[#0D252C]/80 p-5">
-                  <div className="flex items-end justify-between gap-2 h-28 px-2" aria-hidden="true">
+                <div className="mt-5 rounded-2xl border border-kinetic-border bg-[#0A1913] p-5">
+                  <div className="flex h-28 items-end justify-between gap-2 px-2" aria-hidden="true">
                     {[72, 68, 65, 62, 58, 54, 49, 44].map((h, i) => (
-                      <div key={i} className="flex-1 flex flex-col items-center gap-1.5">
+                      <div key={i} className="flex flex-1 flex-col items-center gap-1.5">
                         <div
                           className="w-full rounded-t-md bg-gradient-to-t from-kinetic-accent/25 to-kinetic-accent/75"
                           style={{ height: `${h}%` }}
@@ -453,7 +460,7 @@ export default function LandingPage() {
 
             <div className="order-1 lg:order-2 lg:col-span-5">
               <span className="surface-badge">Performance Analytics Preview</span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-kinetic-text sm:text-4xl">
                 Turn raw repetitions into readable trends.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-kinetic-muted">
@@ -470,21 +477,21 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 7. AI Fitness Assistant Preview (LIGHT SECTION) */}
-      <section className="bg-white py-20 sm:py-24 text-kinetic-ink">
+      {/* 7. AI Fitness Assistant Preview - LIGHT */}
+      <section className={`py-20 sm:py-24 ${LIGHT_SECTION}`}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span className="light-badge">AI Fitness Assistant Preview</span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <span className={LIGHT_BADGE}>AI Fitness Assistant Preview</span>
+              <h2 className={`mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl ${LIGHT_HEADING}`}>
                 Meet Kinetic AI Coach
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-kinetic-inkMuted">
+              <p className={`mt-4 text-sm leading-relaxed ${LIGHT_BODY}`}>
                 A dedicated coaching chat workspace with suggested technique prompts, message
                 history, and timestamps — designed to help you review form and pacing at a glance.
               </p>
-              <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900">
-                <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-600" />
+              <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-emerald-700/20 bg-emerald-100 p-3.5 text-xs text-[#214D3B]">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                 <span>
                   Live in English &amp; Hinglish — ask about form cues, movement velocity, fatigue
                   trends, or your saved workouts.
@@ -492,32 +499,32 @@ export default function LandingPage() {
               </div>
               <Link
                 to="/app/chat"
-                className="mt-7 inline-flex items-center gap-2 rounded-full bg-kinetic-bg px-6 py-3 text-sm font-semibold text-kinetic-text hover:bg-kinetic-secondary transition-colors"
+                className="mt-7 inline-flex items-center gap-2 rounded-full border border-emerald-800/20 bg-[#06100D] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0F211B]"
               >
-                <MessageSquare className="h-4 w-4 text-kinetic-accent" />
+                <MessageSquare className="h-4 w-4 text-emerald-300" />
                 Open Kinetic AI Coach
               </Link>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-kinetic-borderLight bg-kinetic-surface p-5 sm:p-6 shadow-cardLight">
-                <div className="flex items-center gap-3 border-b border-kinetic-borderLight pb-3.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-kinetic-bg text-kinetic-accent">
+              <div className="rounded-3xl border border-kinetic-border bg-kinetic-card p-5 text-kinetic-text shadow-soft sm:p-6">
+                <div className="flex items-center gap-3 border-b border-kinetic-border pb-3.5">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-kinetic-accent/25 bg-kinetic-accent/15 text-kinetic-accentLight">
                     <Bot className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-kinetic-ink">Kinetic AI Coach</p>
-                    <p className="text-xs text-emerald-700 font-medium">
-                      Online · English &amp; Hinglish
+                    <p className="text-sm font-bold text-kinetic-text">Kinetic AI Coach</p>
+                    <p className="text-xs font-medium text-kinetic-accentLight">
+                      Online English &amp; Hinglish
                     </p>
                   </div>
                 </div>
                 <div className="mt-4 space-y-3 text-xs sm:text-sm">
-                  <div className="ml-auto max-w-[78%] rounded-2xl rounded-tr-sm bg-kinetic-bg px-4 py-2.5 text-kinetic-text">
+                  <div className="ml-auto max-w-[78%] rounded-2xl rounded-tr-sm border border-kinetic-accent/20 bg-kinetic-accent/15 px-4 py-2.5 text-kinetic-text">
                     What does movement velocity mean?
                   </div>
-                  <div className="mr-auto max-w-[85%] rounded-2xl rounded-tl-sm border border-teal-200 bg-teal-50 px-4 py-3 text-kinetic-ink">
-                    <p className="font-semibold text-teal-800 text-xs uppercase tracking-wide mb-1">
+                  <div className="mr-auto max-w-[85%] rounded-2xl rounded-tl-sm border border-kinetic-border bg-kinetic-bg px-4 py-3 text-kinetic-text">
+                    <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-kinetic-accentLight">
                       Kinetic AI Coach
                     </p>
                     Movement velocity tracks how fast you complete the lifting phase of each rep.
@@ -530,15 +537,18 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 8. Testimonials Section — CLEARLY LABELED SAMPLE / DEMO CONTENT (DARK SECTION) */}
-      <section id="reviews" className="bg-kinetic-secondary py-20 sm:py-24 border-y border-kinetic-border">
+      {/* 8. Testimonials - DARK */}
+      <section
+        id="reviews"
+        className="border-y border-kinetic-border bg-kinetic-bg py-20 sm:py-24"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300">
                 Sample / Demo Content Only
               </span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-kinetic-text sm:text-4xl">
                 Feedback Section Preview
               </h2>
             </div>
@@ -552,17 +562,17 @@ export default function LandingPage() {
             {SAMPLE_REVIEWS.map((item) => (
               <div
                 key={item.author}
-                className="flex flex-col justify-between rounded-2xl border border-kinetic-border bg-kinetic-card/80 p-6"
+                className="flex flex-col justify-between rounded-2xl border border-kinetic-border bg-kinetic-card/80 p-6 transition-all duration-200 hover:-translate-y-1 hover:border-kinetic-accent/40"
               >
                 <div>
-                  <span className="inline-block rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-kinetic-accentLight">
+                  <span className="inline-block rounded-full border border-kinetic-border bg-kinetic-bg px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-kinetic-accentLight">
                     {item.label}
                   </span>
-                  <p className="mt-4 text-sm leading-relaxed text-kinetic-text/90 italic">
+                  <p className="mt-4 text-sm italic leading-relaxed text-kinetic-text/90">
                     {item.quote}
                   </p>
                 </div>
-                <div className="mt-6 border-t border-white/10 pt-3">
+                <div className="mt-6 border-t border-kinetic-border pt-3">
                   <p className="text-sm font-bold text-kinetic-text">{item.author}</p>
                   <p className="text-xs text-kinetic-muted">{item.role}</p>
                 </div>
@@ -572,12 +582,12 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 9. FAQ Section (LIGHT SECTION) */}
-      <section className="bg-kinetic-surface py-20 sm:py-24 text-kinetic-ink">
+      {/* 9. FAQ - LIGHT */}
+      <section className={`py-20 sm:py-24 ${LIGHT_SECTION}`}>
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <span className="light-badge">FAQ</span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <span className={LIGHT_BADGE}>FAQ</span>
+            <h2 className={`mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl ${LIGHT_HEADING}`}>
               Frequently Asked Questions
             </h2>
           </div>
@@ -588,23 +598,23 @@ export default function LandingPage() {
               return (
                 <div
                   key={faq.q}
-                  className="overflow-hidden rounded-2xl border border-kinetic-borderLight bg-white shadow-sm"
+                  className="overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-cardLight"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-sm sm:text-base text-kinetic-ink hover:bg-kinetic-surface/60 transition-colors"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#06100D] transition-colors hover:bg-emerald-50 sm:text-base"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-teal-700 transition-transform duration-200 ${
+                      className={`h-4 w-4 shrink-0 text-emerald-700 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="border-t border-kinetic-borderLight px-5 py-4 text-sm leading-relaxed text-kinetic-inkMuted">
+                    <div className="border-t border-emerald-900/10 px-5 py-4 text-sm leading-relaxed text-[#456456]">
                       {faq.a}
                     </div>
                   )}
@@ -615,10 +625,10 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 10. Footer (DARK SECTION) */}
-      <footer className="bg-[#0B2026] pt-16 pb-10 text-kinetic-text border-t border-kinetic-border">
+      {/* 10. Footer - DARK */}
+      <footer className="border-t border-kinetic-border bg-[#06100D] pt-16 pb-10 text-kinetic-text">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between pb-10 border-b border-kinetic-border">
+          <div className="flex flex-col gap-6 border-b border-kinetic-border pb-10 md:flex-row md:items-start md:justify-between">
             <div className="max-w-md">
               <Logo variant="dark" size="lg" />
               <p className="mt-4 text-sm leading-relaxed text-kinetic-muted">
@@ -627,20 +637,20 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <p className="max-w-md rounded-xl border border-white/10 bg-white/[0.03] p-4 text-xs leading-relaxed text-kinetic-muted">
+            <p className="max-w-md rounded-xl border border-kinetic-border bg-kinetic-card/60 p-4 text-xs leading-relaxed text-kinetic-muted">
               Disclaimer: KinetiQ Pro provides informational movement estimates and is not a
               medical device. Consult a qualified professional for medical or rehabilitation
               advice.
             </p>
           </div>
 
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-kinetic-muted">
+          <div className="mt-8 flex flex-col gap-4 text-xs text-kinetic-muted sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} KinetiQ Pro.</p>
             <div className="flex flex-wrap items-center gap-5">
-              <a href="#product" className="hover:text-kinetic-accentLight">Product</a>
-              <a href="#features" className="hover:text-kinetic-accentLight">Features</a>
-              <a href="#how-it-works" className="hover:text-kinetic-accentLight">How It Works</a>
-              <Link to="/app" className="hover:text-kinetic-accentLight">Dashboard</Link>
+              <a href="#product" className="transition-colors hover:text-kinetic-accentLight">Product</a>
+              <a href="#features" className="transition-colors hover:text-kinetic-accentLight">Features</a>
+              <a href="#how-it-works" className="transition-colors hover:text-kinetic-accentLight">How It Works</a>
+              <Link to="/app" className="transition-colors hover:text-kinetic-accentLight">Dashboard</Link>
             </div>
           </div>
         </div>

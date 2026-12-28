@@ -68,7 +68,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-64"
         style={{
           background:
-            'linear-gradient(to bottom, transparent, rgba(10, 15, 25, 0.75) 65%, #0a0f19)',
+            'linear-gradient(to bottom, transparent, rgba(6, 16, 13, 0.75) 65%, #06100D)',
           backdropFilter: 'blur(8px)',
           WebkitBackdropFilter: 'blur(8px)',
         }}
@@ -88,9 +88,9 @@ export default function Hero() {
           {/* Copy Column */}
           <div className="lg:col-span-6 animate-fade-up">
             <h1 className="text-4xl font-extrabold tracking-tight text-kinetic-text sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
-              Train Smarter.{' '}
-              <span className="text-kinetic-accent">Move Better.</span>{' '}
-              Perform Stronger.
+              Train Smarter{' '}
+              <span className="text-kinetic-accent">Move Better</span>{' '}
+              Perform Stronger
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-kinetic-muted sm:text-lg">

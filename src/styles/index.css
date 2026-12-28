@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,26 +8,29 @@
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
-  /* Subtle themed scrollbars */
+  /* Emerald themed scrollbars */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
+
   ::-webkit-scrollbar-track {
     background: transparent;
   }
+
   ::-webkit-scrollbar-thumb {
-    background: rgba(119, 216, 208, 0.25);
+    background: rgba(16, 185, 129, 0.25);
     border-radius: 9999px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(119, 216, 208, 0.45);
+    background: rgba(16, 185, 129, 0.45);
   }
 }
 
 @layer components {
   .glass-dark {
-    @apply bg-[#173E46]/70 backdrop-blur-md border border-kinetic-border shadow-glass;
+    @apply bg-[#0F211B]/70 backdrop-blur-md border border-kinetic-border shadow-glass;
   }
 
   .glass-light {
